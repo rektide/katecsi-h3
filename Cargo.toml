@@ -1,0 +1,26 @@
+[package]
+name = "katecsi-h3"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "Experimental HTTP/3 (QUIC) transport for CSI services built on katecsi."
+publish = false
+
+[dependencies]
+# CSI types + generated service traits/clients.
+katecsi = { path = "../katecsi" }
+
+# gRPC-over-HTTP/3 adapter. Pinned to the local checkout: the features we use
+# (cloneable client channel) are newer than the published v0.0.5.
+tonic-h3 = { path = "../../archive/youyuanwu/tonic-h3/tonic-h3", features = ["quinn"] }
+
+tonic = { version = "0.14", default-features = false, features = ["codegen", "router"] }
+quinn = { version = "0.11", default-features = false, features = ["aws-lc-rs", "rustls-aws-lc-rs", "runtime-tokio", "log"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws_lc_rs"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs", "pem"] }
+http = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
